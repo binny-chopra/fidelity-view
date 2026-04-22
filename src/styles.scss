@@ -1,1 +1,26 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #0a0f1e;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+// Global error snackbar style
+.error-snackbar {
+  background: #d32f2f !important;
+  color: white !important;
+}
+
+// Angular Material dark theme overrides
+.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: #1e2a3a;
+  --mdc-snackbar-supporting-text-color: #fff;
+}

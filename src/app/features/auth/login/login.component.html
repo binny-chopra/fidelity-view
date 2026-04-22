@@ -1,0 +1,63 @@
+<div class="login-container">
+    <div class="login-card">
+
+        <div class="login-header">
+            <div class="logo">
+                <span class="logo-icon">F</span>
+                <span class="logo-text">FidelityView</span>
+            </div>
+            <p class="tagline">Market intelligence at your fingertips</p>
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Email Address</mat-label>
+                <input matInput formControlName="email" type="email" placeholder="you@example.com" />
+                <mat-icon matSuffix>mail_outline</mat-icon>
+                @if (emailControl.hasError('required') && emailControl.touched) {
+                <mat-error>Email is required</mat-error>
+                }
+                @if (emailControl.hasError('email') && emailControl.touched) {
+                <mat-error>Enter a valid email address</mat-error>
+                }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Password</mat-label>
+                <input matInput formControlName="password" [type]="hidePassword ? 'password' : 'text'" />
+                <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+                    <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                </button>
+                @if (passwordControl.hasError('required') && passwordControl.touched) {
+                <mat-error>Password is required</mat-error>
+                }
+                @if (passwordControl.hasError('minlength') && passwordControl.touched) {
+                <mat-error>Minimum 6 characters required</mat-error>
+                }
+            </mat-form-field>
+
+            @if (errorMessage) {
+            <div class="error-alert">
+                <mat-icon>error_outline</mat-icon>
+                <span>{{ errorMessage }}</span>
+            </div>
+            }
+
+            <button mat-raised-button class="submit-btn" type="submit" [disabled]="isLoading">
+                @if (isLoading) {
+                <mat-spinner diameter="20" />
+                <span>Signing in...</span>
+                } @else {
+                <span>Sign In</span>
+                }
+            </button>
+
+        </form>
+
+        <p class="demo-hint">
+            Demo credentials are pre-filled. Just click Sign In.
+        </p>
+
+    </div>
+</div>

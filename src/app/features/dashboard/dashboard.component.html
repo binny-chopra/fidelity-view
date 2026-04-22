@@ -1,0 +1,88 @@
+<!-- MARKET STATUS BAR -->
+<div class="market-bar">
+    <span class="market-open">
+        <span class="live-dot"></span> Market Open
+    </span>
+    @for (index of marketIndices; track index.name) {
+    <span class="market-item">
+        {{ index.name }}
+        <span [class.up]="index.up" [class.down]="!index.up">
+            {{ index.value }} {{ index.up ? '▲' : '▼' }}{{ index.change }}
+        </span>
+    </span>
+    }
+</div>
+
+<div class="shell">
+
+    <!-- TOOLBAR -->
+    <header class="toolbar">
+        <div class="logo">
+            <div class="logo-icon">F</div>
+            <span class="logo-name">FidelityView</span>
+        </div>
+
+        <!-- SEARCH BAR — Phase 2 will wire this to Finnhub -->
+        <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" [(ngModel)]="searchQuery" placeholder="Search stocks, ETFs, symbols…"
+                class="search-input" />
+            <span class="search-kbd">⌘K</span>
+        </div>
+
+        <div class="toolbar-right">
+            <button class="icon-btn" title="Notifications">🔔</button>
+            <div class="user-chip">
+                <div class="avatar">{{ userInitials }}</div>
+                <span class="user-email">{{ (authService.currentUser$ | async)?.email }}</span>
+            </div>
+            <button class="icon-btn" (click)="authService.logout()" title="Logout">⎋</button>
+        </div>
+    </header>
+
+    <div class="body">
+
+        <!-- SIDEBAR -->
+        <nav class="sidebar">
+            <span class="nav-label">Overview</span>
+            <a class="nav-item" routerLink="/dashboard" routerLinkActive="active"
+                [routerLinkActiveOptions]="{exact:true}">
+                <span class="nav-icon">⊞</span> Dashboard
+            </a>
+            <a class="nav-item" routerLink="/dashboard/portfolio" routerLinkActive="active">
+                <span class="nav-icon">◎</span> Portfolio
+                <span class="badge">6</span>
+            </a>
+            <a class="nav-item" routerLink="/dashboard/watchlist" routerLinkActive="active">
+                <span class="nav-icon">♡</span> Watchlist
+                <span class="badge">4</span>
+            </a>
+
+            <span class="nav-label">Markets</span>
+            <a class="nav-item" routerLink="/dashboard/news" routerLinkActive="active">
+                <span class="nav-icon">📰</span> Market News
+            </a>
+            <a class="nav-item" routerLink="/dashboard/stock/AAPL" routerLinkActive="active">
+                <span class="nav-icon">📈</span> Stock Detail
+            </a>
+
+            <span class="nav-label">Account</span>
+            <a class="nav-item" routerLink="/dashboard/settings" routerLinkActive="active">
+                <span class="nav-icon">⚙</span> Settings
+            </a>
+
+            <!-- Phase indicator -->
+            <div class="phase-card">
+                <div class="phase-title">✅ Phase 1 Done</div>
+                <div class="phase-desc">Auth · Guards · Interceptors · Routing</div>
+                <div class="phase-next">▶ Building Phase 2</div>
+            </div>
+        </nav>
+
+        <!-- PAGE CONTENT -->
+        <main class="content">
+            <router-outlet />
+        </main>
+
+    </div>
+</div>

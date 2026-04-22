@@ -1,0 +1,29 @@
+<div class="greeting">
+    <h1>{{ greeting }}, Eve 👋</h1>
+    <p>Your portfolio is up <span class="up">+2.4%</span> today</p>
+</div>
+
+<!-- STAT CARDS -->
+<div class="stat-row">
+    @for (card of stats; track card.label) {
+    <div class="stat-card" [style.--accent]="card.accent">
+        <div class="stat-label">{{ card.label }}</div>
+        <div class="stat-value">{{ card.value }}</div>
+        <div class="stat-change" [class.up]="card.up" [class.down]="!card.up">
+            {{ card.up ? '▲' : '▼' }} {{ card.change }}
+        </div>
+    </div>
+    }
+</div>
+
+<!-- QUICK NAV CARDS -->
+<div class="quick-nav">
+    @for (item of quickNav; track item.label) {
+    <div class="quick-card">
+        <div class="quick-icon">{{ item.icon }}</div>
+        <div class="quick-label">{{ item.label }}</div>
+        <div class="quick-desc">{{ item.desc }}</div>
+        <div class="quick-arrow">→ Phase {{ item.phase }}</div>
+    </div>
+    }
+</div>

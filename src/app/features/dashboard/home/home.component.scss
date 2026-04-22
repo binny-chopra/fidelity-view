@@ -1,0 +1,38 @@
+
+    .greeting { margin-bottom: 28px; }
+    .greeting h1 {
+      font-family: Georgia, serif; font-size: 26px;
+      font-weight: 400; color: #f0f4ff; letter-spacing: -.5px;
+    }
+    .greeting p { color: rgba(200,215,255,0.55); font-size: 13px; margin-top: 5px; }
+    .up { color: #10b981; }
+
+    .stat-row {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 14px; margin-bottom: 28px;
+    }
+    .stat-card {
+      background: #111d30; border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px; padding: 20px; position: relative; overflow: hidden;
+      border-top: 2px solid var(--accent);
+    }
+    .stat-label { font-size: 10px; letter-spacing: .8px; text-transform: uppercase; color: rgba(160,185,230,0.4); }
+    .stat-value { font-size: 26px; font-weight: 600; color: #f0f4ff; margin: 8px 0 4px; letter-spacing: -1px; }
+    .stat-change { font-size: 12px; }
+    .stat-change.up { color: #10b981; }
+    .stat-change.down { color: #f43f5e; }
+
+    .quick-nav {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+    .quick-card {
+      background: #111d30; border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px; padding: 24px; cursor: pointer;
+      transition: border-color .2s, transform .2s;
+    }
+    .quick-card:hover { border-color: rgba(37,99,235,0.4); transform: translateY(-2px); }
+    .quick-icon { font-size: 28px; margin-bottom: 12px; }
+    .quick-label { font-size: 15px; font-weight: 600; color: #f0f4ff; margin-bottom: 6px; }
+    .quick-desc { font-size: 12px; color: rgba(200,215,255,0.45); line-height: 1.5; margin-bottom: 16px; }
+    .quick-arrow { font-size: 11px; color: #3b82f6; font-weight: 600; }
+  
