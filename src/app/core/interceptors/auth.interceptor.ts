@@ -2,19 +2,21 @@ import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { AuthService } from '../services/auth.service';
 
-// Functional interceptor — Angular 15+ style
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
     const authService = inject(AuthService);
     const token = authService.token;
 
-    // Clone request — HTTP requests are immutable
+    // Skip external APIs like Finnhub
+    if (req.url.includes('finnhub.io')) {
+        return next(req);
+    }
+
     if (token) {
-        const authReq = req.clone({
+        req = req.clone({
             setHeaders: {
                 Authorization: `Bearer ${token}`
             }
         });
-        return next(authReq);
     }
 
     return next(req);

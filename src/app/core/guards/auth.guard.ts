@@ -3,7 +3,7 @@ import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 
 // Functional guard — Angular 15+ modern style, no class needed
-export const authGuard: CanActivateFn = (route, state) => {
+export const authGuard: CanActivateFn = (state) => { //##03
     const authService = inject(AuthService);
     const router = inject(Router);
 

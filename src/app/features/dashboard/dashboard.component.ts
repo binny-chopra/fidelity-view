@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../core/services/auth.service';
+import { SearchService } from '../../core/services/search.service';
 
 interface MarketIndex {
   name: string;
@@ -21,6 +22,21 @@ interface MarketIndex {
 export class DashboardComponent implements OnInit {
   authService = inject(AuthService);
   searchQuery = '';
+  searchService = inject(SearchService);
+  showResults = false;
+
+  results$ = this.searchService.results$;
+
+  onSearch(query: string): void {
+    this.searchService.search(query);
+    this.showResults = query.length > 0;
+  }
+
+  selectResult(symbol: string): void {
+    this.searchQuery = '';
+    this.showResults = false;
+    this.searchService.navigateTo(symbol);
+  }
 
   get userInitials(): string {
     const email = this.authService.currentUser$

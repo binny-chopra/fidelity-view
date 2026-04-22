@@ -18,6 +18,12 @@ export const routes: Routes = [
                 path: '',
                 loadComponent: () =>
                     import('./features/dashboard/home/home.component').then(m => m.HomeComponent)
+            },
+            {
+                path: 'portfolio',
+                loadComponent: () =>
+                    import('./features/dashboard/portfolio/portfolio.component')
+                        .then(m => m.PortfolioComponent)
             }
         ]
     },

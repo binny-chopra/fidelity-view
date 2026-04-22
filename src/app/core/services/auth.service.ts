@@ -22,7 +22,7 @@ export class AuthService {
     private currentUserSubject = new BehaviorSubject<User | null>(this.getUserFromStorage());
 
     // Expose as observable so components can't call .next() directly
-    currentUser$ = this.currentUserSubject.asObservable();
+    currentUser$ = this.currentUserSubject.asObservable(); //##02
 
     get isLoggedIn(): boolean {
         return !!this.currentUserSubject.value;
@@ -47,7 +47,7 @@ export class AuthService {
     //         );
     // }
 
-    login(email: string, password: string): Observable<AuthResponse> {
+    login(email: string, password: string): Observable<AuthResponse> { //##02a
         // Mock auth — simulates HTTP delay, same Observable pattern
         // Swap this for real HTTP call in production
         const validEmail = 'eve.holt@reqres.in';

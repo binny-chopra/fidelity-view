@@ -25,9 +25,22 @@
         <!-- SEARCH BAR — Phase 2 will wire this to Finnhub -->
         <div class="search-wrap">
             <span class="search-icon">🔍</span>
-            <input type="text" [(ngModel)]="searchQuery" placeholder="Search stocks, ETFs, symbols…"
-                class="search-input" />
+            <input type="text" [(ngModel)]="searchQuery" (ngModelChange)="onSearch($event)" (blur)="showResults = false"
+                placeholder="Search stocks, ETFs, symbols…" class="search-input" />
             <span class="search-kbd">⌘K</span>
+
+            @if (showResults) {
+            <div class="search-dropdown">
+                @for (r of results$ | async; track r.symbol) {
+                <div class="search-result" (mousedown)="selectResult(r.symbol)">
+                    <span class="r-symbol">{{ r.displaySymbol }}</span>
+                    <span class="r-desc">{{ r.description }}</span>
+                </div>
+                } @empty {
+                <div class="search-empty">No results found</div>
+                }
+            </div>
+            }
         </div>
 
         <div class="toolbar-right">
