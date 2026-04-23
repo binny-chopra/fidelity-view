@@ -1,0 +1,139 @@
+<div class="detail-page">
+
+    <!-- BACK + DYNAMIC BADGE -->
+    <div class="top-bar">
+        <button class="back-btn" (click)="goBack()">← Back to Portfolio</button>
+        <!-- Dynamic component renders here via ViewContainerRef -->
+        <div #badgeContainer></div>
+    </div>
+
+    @if (profile) {
+
+    <!-- COMPANY HEADER — uses app-card with ng-content projection -->
+    <app-card [hasHeader]="true" [hasFooter]="true">
+
+        <!-- Named slot: header -->
+        <div card-header class="company-header">
+            <div class="company-left">
+                @if (profile.logo) {
+                <img [src]="profile.logo" [alt]="profile.name" class="company-logo" />
+                }
+                <div>
+                    <h1 class="company-name">{{ profile.name }}</h1>
+                    <div class="company-meta">
+                        {{ profile.ticker }} · {{ profile.exchange }} · {{ profile.finnhubIndustry }}
+                    </div>
+                </div>
+            </div>
+            <button class="watch-btn" (click)="toggleWatchlist()" [class.watching]="isWatched"
+                matTooltip="{{ isWatched ? 'Remove from watchlist' : 'Add to watchlist' }}">
+                {{ isWatched ? '❤️ Watching' : '♡ Watch' }}
+            </button>
+        </div>
+
+        <!-- Default slot: body — price stats -->
+        <div class="price-grid">
+            <div class="price-main">
+                <div class="price-label">Current Price</div>
+                <div class="price-value">{{ quote?.c | currency }}</div>
+                <div class="price-change" [class.up]="(quote?.dp ?? 0) >= 0" [class.down]="(quote?.dp ?? 0) < 0">
+                    {{ (quote?.dp ?? 0) >= 0 ? '▲' : '▼' }}
+                    {{ quote?.d | currency }} ({{ quote?.dp | number:'1.2-2' }}%)
+                </div>
+            </div>
+            <div class="stat-grid">
+                <div class="stat-item">
+                    <span class="stat-l">Open</span>
+                    <span>{{ quote?.o | currency }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-l">High</span>
+                    <span class="up">{{ quote?.h | currency }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-l">Low</span>
+                    <span class="down">{{ quote?.l | currency }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-l">Prev Close</span>
+                    <span>{{ quote?.pc | currency }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-l">Market Cap</span>
+                    <span>{{ formatMarketCap(profile.marketCapitalization) }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-l">Country</span>
+                    <span>{{ profile.country }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-l">IPO</span>
+                    <span>{{ profile.ipo }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-l">Currency</span>
+                    <span>{{ profile.currency }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Named slot: footer -->
+        <div card-footer class="company-footer">
+            <a [href]="profile.weburl" target="_blank" class="website-link">
+                🌐 {{ profile.weburl }}
+            </a>
+            <span class="phone">📞 {{ profile.phone }}</span>
+        </div>
+
+    </app-card>
+
+    <!-- BOTTOM GRID: Notes + News -->
+    <div class="bottom-grid">
+
+        <!-- NOTES — CanDeactivate guard demo -->
+        <app-card [hasHeader]="true" [hasFooter]="true">
+            <div card-header class="notes-header">
+                <span>📝 My Notes</span>
+                <small>Navigate away with unsaved notes → CanDeactivate guard fires</small>
+            </div>
+            <textarea class="notes-area" [formControl]="notesControl"
+                placeholder="Add your research notes about {{ symbol }}…"></textarea>
+            <div card-footer>
+                <button class="save-btn" (click)="saveNotes()" [disabled]="!hasUnsavedChanges()">
+                    Save Notes
+                </button>
+                <span class="unsaved-hint" *ngIf="hasUnsavedChanges()">
+                    ● Unsaved changes
+                </span>
+            </div>
+        </app-card>
+
+        <!-- COMPANY NEWS -->
+        <app-card [hasHeader]="true">
+            <div card-header>
+                <span class="card-title">Recent News</span>
+            </div>
+            @for (item of news; track item.id) {
+            <a class="news-item" [href]="item.url" target="_blank">
+                <div class="news-source">{{ item.source }}</div>
+                <div class="news-headline">{{ item.headline }}</div>
+                <div class="news-time">{{ formatTime(item.datetime) }}</div>
+            </a>
+            }
+            @if (news.length === 0) {
+            <div class="no-news">Loading news…</div>
+            }
+        </app-card>
+
+    </div>
+
+    } @else {
+    <!-- Profile failed to load -->
+    <div class="error-state">
+        <div class="error-icon">⚠️</div>
+        <div class="error-text">Could not load data for {{ symbol }}</div>
+        <button class="back-btn" (click)="goBack()">← Go Back</button>
+    </div>
+    }
+
+</div>

@@ -22,6 +22,7 @@ import { PortfolioHolding } from '../../../core/models/stock.model';
 import { SkeletonLoaderComponent } from '../../../shared/components/skeleton-loader/skeleton-loader.component';
 import { ChangeColorPipe } from '../../../shared/pipes/change-color.pipe';
 import { AddHoldingDialogComponent } from './add-holding-dialog.component';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'app-portfolio',
@@ -32,7 +33,7 @@ import { AddHoldingDialogComponent } from './add-holding-dialog.component';
         MatTableModule, MatSortModule, MatPaginatorModule,
         MatDialogModule, MatButtonModule, MatFormFieldModule,
         MatInputModule, MatIconModule, MatTooltipModule,
-        SkeletonLoaderComponent, ChangeColorPipe
+        SkeletonLoaderComponent, ChangeColorPipe, RouterLink
     ],
     templateUrl: './portfolio.component.html',
     styleUrls: ['./portfolio.component.scss']

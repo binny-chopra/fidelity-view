@@ -1,0 +1,131 @@
+.detail-page { max-width: 1100px; }
+
+/* TOP BAR */
+.top-bar {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.back-btn {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  color: rgba(200,215,255,.7); border-radius: 8px;
+  padding: 8px 16px; font-size: 13px;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  transition: background .15s;
+  &:hover { background: rgba(255,255,255,.09); color: #fff; }
+}
+
+/* COMPANY HEADER */
+.company-header {
+  display: flex; align-items: center;
+  justify-content: space-between;
+}
+.company-left {
+  display: flex; align-items: center; gap: 16px;
+}
+.company-logo {
+  width: 52px; height: 52px; border-radius: 12px;
+  object-fit: contain; background: rgba(255,255,255,.05);
+  padding: 4px;
+}
+.company-name {
+  font-family: Georgia, serif; font-size: 22px;
+  font-weight: 400; color: #f0f4ff; letter-spacing: -.5px;
+}
+.company-meta {
+  font-size: 12px; color: rgba(160,185,230,.45); margin-top: 3px;
+}
+.watch-btn {
+  padding: 10px 20px; border-radius: 20px; font-size: 13px;
+  font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif;
+  border: 1px solid rgba(255,255,255,.15);
+  background: rgba(255,255,255,.05); color: rgba(200,215,255,.7);
+  transition: all .2s;
+  &.watching {
+    background: rgba(244,63,94,.1);
+    border-color: rgba(244,63,94,.3);
+    color: #f43f5e;
+  }
+  &:hover { opacity: .85; }
+}
+
+/* PRICE GRID */
+.price-grid {
+  display: grid; grid-template-columns: 220px 1fr; gap: 28px;
+  align-items: start;
+}
+.price-label { font-size: 11px; color: rgba(160,185,230,.4); text-transform: uppercase; letter-spacing: .8px; }
+.price-value { font-size: 42px; font-weight: 700; color: #f0f4ff; letter-spacing: -2px; margin: 6px 0 4px; }
+.price-change { font-size: 15px; font-weight: 600; }
+.up   { color: #10b981; }
+.down { color: #f43f5e; }
+
+.stat-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 10px;
+}
+.stat-item {
+  display: flex; flex-direction: column; gap: 4px;
+  background: rgba(255,255,255,.03);
+  padding: 10px 12px; border-radius: 8px;
+}
+.stat-l { font-size: 10px; color: rgba(160,185,230,.4); text-transform: uppercase; letter-spacing: .6px; }
+
+/* FOOTER */
+.company-footer {
+  display: flex; align-items: center; gap: 24px;
+}
+.website-link { font-size: 12px; color: #3b82f6; text-decoration: none; }
+.website-link:hover { text-decoration: underline; }
+.phone { font-size: 12px; color: rgba(160,185,230,.4); }
+
+/* BOTTOM GRID */
+.bottom-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 18px; margin-top: 18px;
+}
+
+/* NOTES */
+.notes-header {
+  display: flex; align-items: center; justify-content: space-between;
+  small { color: rgba(160,185,230,.3); font-size: 10px; }
+}
+.notes-area {
+  width: 100%; min-height: 140px; resize: vertical;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 8px; padding: 12px;
+  color: #f0f4ff; font-family: 'DM Sans', sans-serif;
+  font-size: 13px; line-height: 1.6; outline: none;
+  &:focus { border-color: #3b82f6; }
+}
+.save-btn {
+  background: #2563eb; color: #fff; border: none;
+  border-radius: 8px; padding: 8px 16px; font-size: 13px;
+  font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif;
+  &:disabled { opacity: .4; cursor: not-allowed; }
+}
+.unsaved-hint {
+  font-size: 12px; color: #f59e0b; margin-left: 12px;
+}
+
+/* NEWS */
+.card-title { font-size: 13px; font-weight: 600; color: #f0f4ff; }
+.news-item {
+  display: block; padding: 12px 20px;
+  border-bottom: 1px solid rgba(255,255,255,.04);
+  text-decoration: none; transition: background .15s;
+  &:last-child { border-bottom: none; }
+  &:hover { background: rgba(255,255,255,.02); }
+}
+.news-source { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #3b82f6; }
+.news-headline { font-size: 12px; color: #f0f4ff; line-height: 1.5; margin: 4px 0; }
+.news-time { font-size: 11px; color: rgba(160,185,230,.35); }
+.no-news { padding: 20px; text-align: center; color: rgba(160,185,230,.3); font-size: 13px; }
+
+/* ERROR */
+.error-state {
+  text-align: center; padding: 80px 0;
+}
+.error-icon { font-size: 48px; margin-bottom: 16px; }
+.error-text { font-size: 16px; color: rgba(200,215,255,.5); margin-bottom: 24px; }

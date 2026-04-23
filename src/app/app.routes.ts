@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
+import { stockDetailResolver } from './core/resolvers/stock-detail.resolver';
+import { unsavedChangesGuard } from './core/guards/unsaved-changes.guard';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
@@ -35,6 +37,14 @@ export const routes: Routes = [
                 loadComponent: () =>
                     import('./features/dashboard/watchlist/watchlist.component')
                         .then(m => m.WatchlistComponent)
+            },
+            {
+                path: 'stock/:symbol',
+                loadComponent: () =>
+                    import('./features/dashboard/stock-detail/stock-detail.component')
+                        .then(m => m.StockDetailComponent),
+                resolve: { stockDetail: stockDetailResolver },         // prefetch before activate
+                canDeactivate: [unsavedChangesGuard]                   // warn on unsaved notes
             }
         ]
     },
