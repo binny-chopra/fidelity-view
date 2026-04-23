@@ -51,3 +51,38 @@
   color: var(--gold, #f59e0b);
   font-style: italic;
 }
+
+.virtual-viewport {
+  height: calc(100vh - 220px);
+  width: 100%;
+}
+
+.defer-card {
+  background: #111d30;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 14px; padding: 20px;
+  margin-top: 18px;
+}
+.defer-title {
+  font-size: 13px; font-weight: 600;
+  color: #f0f4ff; margin-bottom: 14px;
+}
+.defer-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 10px;
+}
+.defer-item {
+  display: flex; flex-direction: column; gap: 4px;
+  background: rgba(255,255,255,.03);
+  padding: 10px 12px; border-radius: 8px;
+  font-size: 13px; color: #f0f4ff;
+}
+.defer-l {
+  font-size: 10px; color: rgba(160,185,230,.4);
+  text-transform: uppercase; letter-spacing: .6px;
+}
+.defer-placeholder {
+  text-align: center; padding: 20px;
+  color: rgba(160,185,230,.3); font-size: 13px;
+  border: 1px dashed rgba(255,255,255,.08);
+  border-radius: 14px; margin-top: 18px;
+}

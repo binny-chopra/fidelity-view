@@ -1,0 +1,18 @@
+<div class="card" [class.compact]="compact">
+
+    <!-- Named slot: header -->
+    <div class="card-header" *ngIf="hasHeader">
+        <ng-content select="[card-header]" />
+    </div>
+
+    <!-- Default slot: body -->
+    <div class="card-body">
+        <ng-content />
+    </div>
+
+    <!-- Named slot: footer -->
+    <div class="card-footer" *ngIf="hasFooter">
+        <ng-content select="[card-footer]" />
+    </div>
+
+</div>

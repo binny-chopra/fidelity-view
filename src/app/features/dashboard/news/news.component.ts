@@ -4,6 +4,7 @@ import { timer, switchMap, map, startWith, catchError, of } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FinnhubService } from '../../../core/services/finnhub.service';
 import { SkeletonLoaderComponent } from '../../../shared/components/skeleton-loader/skeleton-loader.component';
+import { ScrollingModule } from '@angular/cdk/scrolling';
 
 export interface NewsArticle {
     id: number;
@@ -25,7 +26,7 @@ interface NewsState {
     selector: 'app-news',
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [CommonModule, AsyncPipe, SkeletonLoaderComponent],
+    imports: [CommonModule, AsyncPipe, SkeletonLoaderComponent, ScrollingModule],
     templateUrl: './news.component.html',
     styleUrls: ['./news.component.scss']
 })

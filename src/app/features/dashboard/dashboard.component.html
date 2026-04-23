@@ -64,11 +64,11 @@
             </a>
             <a class="nav-item" routerLink="/dashboard/portfolio" routerLinkActive="active">
                 <span class="nav-icon">◎</span> Portfolio
-                <span class="badge">6</span>
+                <span class="badge">{{ portfolioCount$ | async }}</span>
             </a>
             <a class="nav-item" routerLink="/dashboard/watchlist" routerLinkActive="active">
                 <span class="nav-icon">♡</span> Watchlist
-                <span class="badge">4</span>
+                <span class="badge">{{ watchlistCount$ | async }}</span>
             </a>
 
             <span class="nav-label">Markets</span>
@@ -83,13 +83,6 @@
             <a class="nav-item" routerLink="/dashboard/settings" routerLinkActive="active">
                 <span class="nav-icon">⚙</span> Settings
             </a>
-
-            <!-- Phase indicator -->
-            <div class="phase-card">
-                <div class="phase-title">✅ Phase 1 Done</div>
-                <div class="phase-desc">Auth · Guards · Interceptors · Routing</div>
-                <div class="phase-next">▶ Building Phase 2</div>
-            </div>
         </nav>
 
         <!-- PAGE CONTENT -->

@@ -1,0 +1,6 @@
+<div class="badge" [class.up]="change >= 0" [class.down]="change < 0">
+    <span class="symbol">{{ symbol }}</span>
+    <span class="change">
+        {{ change >= 0 ? '▲' : '▼' }} {{ change | number:'1.2-2' }}%
+    </span>
+</div>

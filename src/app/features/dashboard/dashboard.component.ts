@@ -1,9 +1,12 @@
-import { Component, inject, OnInit, OnDestroy } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../core/services/auth.service';
 import { SearchService } from '../../core/services/search.service';
+import { PortfolioService } from '../../core/services/portfolio.service';
+import { WatchlistService } from '../../core/services/watchlist.service';
+import { map } from 'rxjs';
 
 interface MarketIndex {
   name: string;
@@ -17,15 +20,20 @@ interface MarketIndex {
   standalone: true, //##09
   imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, FormsModule],
   templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.scss']
+  styleUrls: ['./dashboard.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DashboardComponent implements OnInit {
   authService = inject(AuthService);
-  searchQuery = '';
+  portfolioService = inject(PortfolioService);
+  watchlistService = inject(WatchlistService);
   searchService = inject(SearchService);
   showResults = false;
+  searchQuery = '';
 
   results$ = this.searchService.results$;
+  portfolioCount$ = this.portfolioService.holdings$.pipe(map(h => h.length));
+  watchlistCount$ = this.watchlistService.watchlist$.pipe(map(w => w.length));
 
   onSearch(query: string): void {
     this.searchService.search(query);

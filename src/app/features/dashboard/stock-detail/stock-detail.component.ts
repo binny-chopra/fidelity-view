@@ -23,6 +23,7 @@ import { CardComponent } from '../../../shared/components/card/card.component';
 import { StockBadgeComponent } from '../../../shared/components/stock-badge/stock-badge.component';
 import { CanComponentDeactivate } from '../../../core/guards/unsaved-changes.guard';
 import { CompanyProfile, StockQuote } from '../../../core/models/stock.model';
+import { SkeletonLoaderComponent } from '../../../shared/components/skeleton-loader/skeleton-loader.component';
 
 @Component({
     selector: 'app-stock-detail',
@@ -31,7 +32,7 @@ import { CompanyProfile, StockQuote } from '../../../core/models/stock.model';
     imports: [
         CommonModule, ReactiveFormsModule, RouterLink,
         MatButtonModule, MatIconModule, MatTooltipModule,
-        CardComponent
+        CardComponent, SkeletonLoaderComponent
     ],
     templateUrl: './stock-detail.component.html',
     styleUrls: ['./stock-detail.component.scss']
