@@ -1,0 +1,49 @@
+<div class="news-page">
+
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Market News</h1>
+            <p class="page-sub">
+                Live financial news · Finnhub API
+                @if ((vm$ | async)?.usingFallback) {
+                <span class="fallback-badge">· Demo data (API rate limited)</span>
+                }
+            </p>
+        </div>
+    </div>
+
+    @if (vm$ | async; as vm) {
+
+    @if (vm.isLoading) {
+    <div class="skeleton-grid">
+        @for (i of [1,2,3,4,5,6]; track i) {
+        <div class="news-skeleton">
+            <app-skeleton-loader [count]="1" height="160px" />
+            <app-skeleton-loader [count]="3" height="12px" />
+        </div>
+        }
+    </div>
+    }
+
+    @if (!vm.isLoading) {
+    <div class="news-grid">
+        @for (item of vm.news; track item.id) {
+        <a class="news-card" [href]="item.url" target="_blank">
+            <div class="news-img" [style.backgroundImage]="item.image ? 'url(' + item.image + ')' : 'none'">
+                @if (!item.image) {
+                <span class="news-emoji">{{ getEmoji(item.source) }}</span>
+                }
+            </div>
+            <div class="news-body">
+                <span class="news-source">{{ item.source }}</span>
+                <p class="news-headline">{{ item.headline }}</p>
+                <span class="news-time">{{ formatTime(item.datetime) }}</span>
+            </div>
+        </a>
+        }
+    </div>
+    }
+
+    }
+
+</div>

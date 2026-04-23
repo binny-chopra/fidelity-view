@@ -1,8 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, tap, catchError, throwError } from 'rxjs';
 import { Router } from '@angular/router';
-import { environment } from '../../../environments/environment';
 
 export interface AuthResponse {
     token: string;
@@ -15,7 +13,6 @@ export interface User {
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-    private http = inject(HttpClient);
     private router = inject(Router);
 
     // BehaviorSubject holds current user state — null means logged out
@@ -31,21 +28,6 @@ export class AuthService {
     get token(): string | null {
         return this.currentUserSubject.value?.token ?? null;
     }
-
-    // login(email: string, password: string): Observable<AuthResponse> {
-    //     return this.http.post<AuthResponse>(`${environment.reqresBaseUrl}/login`, { email, password, api_key: environment.reqresApiKey })
-    //         .pipe(
-    //             tap(response => {
-    //                 const user: User = { email, token: response.token };
-    //                 localStorage.setItem('fv_user', JSON.stringify(user));
-    //                 this.currentUserSubject.next(user);
-    //             }),
-    //             catchError(err => {
-    //                 // Centralized error message — interceptor will also handle globally
-    //                 return throwError(() => new Error(err.error?.error || 'Login failed'));
-    //             })
-    //         );
-    // }
 
     login(email: string, password: string): Observable<AuthResponse> { //##02a
         // Mock auth — simulates HTTP delay, same Observable pattern
@@ -67,10 +49,10 @@ export class AuthService {
         return response$.pipe(
             tap(response => {
                 const user: User = { email, token: response.token };
-                localStorage.setItem('fv_user', JSON.stringify(user));
-                this.currentUserSubject.next(user);
+                localStorage.setItem('fv_user', JSON.stringify(user)); //##12a
+                this.currentUserSubject.next(user); //##12b
             }),
-            catchError(err => {
+            catchError(err => { //##08a
                 return throwError(() => new Error(err.error?.error || 'Login failed'));
             })
         );

@@ -9,7 +9,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
     const authService = inject(AuthService);
 
     return next(req).pipe(
-        catchError((error: HttpErrorResponse) => {
+        catchError((error: HttpErrorResponse) => { //##08b
             let message = 'An unexpected error occurred';
 
             if (error.status === 401) {

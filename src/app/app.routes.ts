@@ -13,7 +13,7 @@ export const routes: Routes = [
         loadComponent: () =>
             import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent),
         canActivate: [authGuard],
-        children: [
+        children: [ //##05
             {
                 path: '',
                 loadComponent: () =>
@@ -24,11 +24,22 @@ export const routes: Routes = [
                 loadComponent: () =>
                     import('./features/dashboard/portfolio/portfolio.component')
                         .then(m => m.PortfolioComponent)
+            },
+            {
+                path: 'news',
+                loadComponent: () =>
+                    import('./features/dashboard/news/news.component').then(m => m.NewsComponent)
+            },
+            {
+                path: 'watchlist',
+                loadComponent: () =>
+                    import('./features/dashboard/watchlist/watchlist.component')
+                        .then(m => m.WatchlistComponent)
             }
         ]
     },
     {
-        path: '**',
+        path: '**', //##06
         loadComponent: () =>
             import('./features/not-found/not-found.component').then(m => m.NotFoundComponent)
     }

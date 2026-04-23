@@ -1,4 +1,4 @@
-export const environment = {
+export const environment = { //##11
     production: false,
     finnhubToken: 'd7k2eo1r01qnk4odbmagd7k2eo1r01qnk4odbmb0',
     finnhubBaseUrl: 'https://finnhub.io/api/v1',

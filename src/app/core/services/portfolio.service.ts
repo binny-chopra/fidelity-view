@@ -1,8 +1,8 @@
 import { Injectable, inject } from '@angular/core';
-import { BehaviorSubject, combineLatest, forkJoin, interval, of } from 'rxjs';
+import { BehaviorSubject, combineLatest, forkJoin, interval, of, Observable } from 'rxjs';
 import { switchMap, map, catchError, startWith } from 'rxjs/operators';
 import { FinnhubService } from './finnhub.service';
-import { Stock, PortfolioHolding, StockQuote } from '../models/stock.model';
+import { Stock, StockQuote } from '../models/stock.model';
 
 @Injectable({ providedIn: 'root' })
 export class PortfolioService {
@@ -88,5 +88,21 @@ export class PortfolioService {
         this.holdingsSubject.next(
             this.holdingsSubject.value.filter(h => h.symbol !== symbol)
         );
+    }
+
+    private fetchAllQuotes(): Observable<Record<string, StockQuote>> {
+        const holdings = this.holdingsSubject.value;
+        if (!holdings.length) return of({});
+
+        const quoteRequests: Record<string, Observable<StockQuote>> = {};
+
+        // Stagger each request by 200ms to stay under 60 req/min
+        holdings.forEach((h, index) => {
+            quoteRequests[h.symbol] = this.finnhub.getQuote(h.symbol, index * 200).pipe(
+                catchError(() => of({ c: 0, d: 0, dp: 0, h: 0, l: 0, o: 0, pc: 0 }))
+            );
+        });
+
+        return forkJoin(quoteRequests);
     }
 }

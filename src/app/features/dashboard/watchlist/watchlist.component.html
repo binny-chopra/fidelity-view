@@ -1,0 +1,125 @@
+<div class="watchlist-page">
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Watchlist</h1>
+            <p class="page-sub">
+                BehaviorSubject state · exhaustMap refresh · ReplaySubject alerts
+            </p>
+        </div>
+        <div class="header-actions">
+            <button class="refresh-btn" (click)="refresh()"
+                matTooltip="exhaustMap — ignores rapid clicks while fetching">
+                ↻ Refresh
+            </button>
+            <button class="add-btn" (click)="openAddDialog()">+ Add Stock</button>
+        </div>
+    </div>
+
+    <!-- NOTIFICATIONS (ReplaySubject demo) -->
+    @if (notifications.length > 0) {
+    <div class="notif-panel">
+        <div class="notif-title">
+            <span>🔔 Alerts</span>
+            <small>ReplaySubject(3) — replays last 3 to late subscribers</small>
+        </div>
+        @for (n of notifications; track n.id) {
+        <div class="notif-item" [class]="n.type">
+            {{ n.message }}
+            <span class="notif-time">{{ n.timestamp | date:'HH:mm:ss' }}</span>
+        </div>
+        }
+    </div>
+    }
+
+    <!-- WATCHLIST GRID -->
+    <div class="watch-grid">
+        @for (item of watchlist$ | async; track trackBySymbol($index, item)) {
+
+        <div class="watch-card" [class.loading]="item.isLoading">
+
+            @if (item.isLoading) {
+            <app-skeleton-loader [count]="3" height="14px" />
+            }
+
+            @if (!item.isLoading) {
+            <div class="card-top">
+                <div>
+                    <div class="ticker">{{ item.symbol }}</div>
+                    <div class="company">{{ item.companyName }}</div>
+                </div>
+                <button class="remove-btn" (click)="remove(item.symbol)" matTooltip="Remove from watchlist">✕</button>
+            </div>
+
+            <div class="card-price">
+                {{ item.quote?.c | currency }}
+            </div>
+
+            <div class="card-change" [class.up]="(item.quote?.dp ?? 0) >= 0" [class.down]="(item.quote?.dp ?? 0) < 0">
+                {{ (item.quote?.dp ?? 0) >= 0 ? '▲' : '▼' }}
+                {{ item.quote?.dp | number:'1.2-2' }}%
+                ({{ item.quote?.d | currency }})
+            </div>
+
+            <div class="card-stats">
+                <div class="stat">
+                    <span class="stat-l">Open</span>
+                    <span>{{ item.quote?.o | currency }}</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-l">High</span>
+                    <span class="up">{{ item.quote?.h | currency }}</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-l">Low</span>
+                    <span class="down">{{ item.quote?.l | currency }}</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-l">Prev</span>
+                    <span>{{ item.quote?.pc | currency }}</span>
+                </div>
+            </div>
+
+            @if (item.alertPrice) {
+            <div class="alert-chip">
+                🔔 Alert at {{ item.alertPrice | currency }}
+            </div>
+            }
+            }
+        </div>
+        }
+    </div>
+
+    <!-- RxJS OPERATOR REFERENCE CARD -->
+    <div class="rxjs-card">
+        <div class="rxjs-title">RxJS Operators Used Here</div>
+        <div class="rxjs-grid">
+            <div class="rxjs-item">
+                <span class="op">exhaustMap</span>
+                <span class="desc">Refresh button — ignores clicks while request in-flight</span>
+            </div>
+            <div class="rxjs-item">
+                <span class="op">switchMap</span>
+                <span class="desc">Auto-refresh interval — cancels previous if new tick arrives</span>
+            </div>
+            <div class="rxjs-item">
+                <span class="op">mergeMap</span>
+                <span class="desc">Concurrent quote fetches — all fire simultaneously</span>
+            </div>
+            <div class="rxjs-item">
+                <span class="op">concatMap</span>
+                <span class="desc">Sequential adds — preserves order, no race conditions</span>
+            </div>
+            <div class="rxjs-item">
+                <span class="op">BehaviorSubject</span>
+                <span class="desc">Watchlist state — new subscribers get current value</span>
+            </div>
+            <div class="rxjs-item">
+                <span class="op">ReplaySubject(3)</span>
+                <span class="desc">Notifications — late subscribers get last 3 alerts</span>
+            </div>
+        </div>
+    </div>
+
+</div>

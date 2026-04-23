@@ -14,7 +14,7 @@ interface MarketIndex {
 
 @Component({
   selector: 'app-dashboard',
-  standalone: true,
+  standalone: true, //##09
   imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, FormsModule],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']

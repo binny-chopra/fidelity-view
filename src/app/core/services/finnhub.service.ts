@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, shareReplay, catchError, of } from 'rxjs';
+import { Observable, shareReplay, catchError, of, delay } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { StockQuote, StockSearchResponse } from '../models/stock.model';
 
@@ -10,8 +10,6 @@ export class FinnhubService {
     private base = environment.finnhubBaseUrl;
     private token = environment.finnhubToken;
 
-    // Cache company profiles — shareReplay(1) means
-    // navigating back won't trigger a new HTTP call
     private profileCache = new Map<string, Observable<any>>();
 
     private params(extra: Record<string, string> = {}): HttpParams {
@@ -20,10 +18,11 @@ export class FinnhubService {
         return p;
     }
 
-    getQuote(symbol: string): Observable<StockQuote> {
+    // Add delayMs to stagger requests and avoid 429
+    getQuote(symbol: string, delayMs = 0): Observable<StockQuote> {
         return this.http.get<StockQuote>(`${this.base}/quote`, {
             params: this.params({ symbol })
-        });
+        }).pipe(delay(delayMs));
     }
 
     searchSymbol(query: string): Observable<StockSearchResponse> {
@@ -33,14 +32,10 @@ export class FinnhubService {
     }
 
     getCompanyProfile(symbol: string): Observable<any> {
-        // shareReplay(1) — cache the HTTP call per symbol
         if (!this.profileCache.has(symbol)) {
             const req$ = this.http.get(`${this.base}/stock/profile2`, {
                 params: this.params({ symbol })
-            }).pipe(
-                shareReplay(1),
-                catchError(() => of(null))
-            );
+            }).pipe(shareReplay(1), catchError(() => of(null)));
             this.profileCache.set(symbol, req$);
         }
         return this.profileCache.get(symbol)!;
@@ -56,15 +51,10 @@ export class FinnhubService {
         const today = new Date();
         const from = new Date(today);
         from.setDate(from.getDate() - 7);
-
         const format = (d: Date) => d.toISOString().split('T')[0];
 
         return this.http.get<any[]>(`${this.base}/company-news`, {
-            params: this.params({
-                symbol,
-                from: format(from),
-                to: format(today)
-            })
+            params: this.params({ symbol, from: format(from), to: format(today) })
         });
     }
 }

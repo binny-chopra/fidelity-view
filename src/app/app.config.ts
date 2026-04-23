@@ -11,10 +11,10 @@ import { loadingInterceptor } from './core/interceptors/loading.interceptor';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(routes, withPreloading(PreloadAllModules)),
+    provideRouter(routes, withPreloading(PreloadAllModules)), //##10
     provideHttpClient(
       // Interceptors run in ORDER: loading → auth → error
-      withInterceptors([loadingInterceptor, authInterceptor, errorInterceptor])
+      withInterceptors([authInterceptor, loadingInterceptor, errorInterceptor]) //##04
     ),
     provideAnimationsAsync()
   ]

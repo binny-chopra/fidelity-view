@@ -10,6 +10,6 @@ export const loadingInterceptor: HttpInterceptorFn = (req, next) => {
 
     return next(req).pipe(
         // finalize runs on complete OR error — always hides spinner
-        finalize(() => loadingService.hide())
+        finalize(() => loadingService.hide()) //##07
     );
 };
