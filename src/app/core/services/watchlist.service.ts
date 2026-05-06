@@ -1,12 +1,9 @@
 import { Injectable, inject } from '@angular/core';
 import {
     BehaviorSubject, Observable, Subject,
-    interval, switchMap, startWith,
-    mergeMap, concatMap, exhaustMap,
+    interval, switchMap, exhaustMap,
     forkJoin, catchError, of, map,
-    takeUntil, tap,
-    take,
-    timer
+    takeUntil, tap, timer
 } from 'rxjs';
 import { FinnhubService } from './finnhub.service';
 import { NotificationService } from './notification.service';
@@ -49,7 +46,7 @@ export class WatchlistService {
     private stopRefresh$ = new Subject<void>();
 
     refreshAll$: Observable<void> = this.refreshTrigger.pipe(
-        exhaustMap(() => this.fetchAllQuotes()),  // exhaustMap demo
+        exhaustMap(() => this.fetchAllQuotes()),  //##24
         tap(quotesMap => this.applyQuotes(quotesMap)),
         map(() => void 0)
     );
@@ -114,22 +111,6 @@ export class WatchlistService {
         this.notifService.push(`Alert set for ${symbol} at $${price}`, 'info');
     }
 
-    // mergeMap demo — fetch all quotes concurrently (no ordering guarantee)
-    // Unlike concatMap (sequential) or switchMap (cancels previous)
-    // mergeMap fires all and handles responses as they arrive
-    // private fetchAllQuotes(): Observable<Record<string, StockQuote>> {
-    //     const items = this.itemsSubject.value;
-    //     if (!items.length) return of({});
-
-    //     const requests: Record<string, Observable<StockQuote>> = {};
-    //     items.forEach(item => {
-    //         requests[item.symbol] = this.finnhub.getQuote(item.symbol).pipe(
-    //             catchError(() => of({ c: 0, d: 0, dp: 0, h: 0, l: 0, o: 0, pc: 0 }))
-    //         );
-    //     });
-    //     return forkJoin(requests);
-    // }
-
     private fetchAllQuotes(): Observable<Record<string, StockQuote>> {
         const items = this.itemsSubject.value;
         if (!items.length) return of({});
@@ -144,7 +125,7 @@ export class WatchlistService {
             );
         });
 
-        return forkJoin(requests);
+        return forkJoin(requests); //##13
     }
 
     private applyQuotes(quotesMap: Record<string, StockQuote>): void {

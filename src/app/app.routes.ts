@@ -43,8 +43,8 @@ export const routes: Routes = [
                 loadComponent: () =>
                     import('./features/dashboard/stock-detail/stock-detail.component')
                         .then(m => m.StockDetailComponent),
-                resolve: { stockDetail: stockDetailResolver },         // prefetch before activate
-                canDeactivate: [unsavedChangesGuard]                   // warn on unsaved notes
+                resolve: { stockDetail: stockDetailResolver }, //##25 // prefetch before activate
+                canDeactivate: [unsavedChangesGuard] //##26           // warn on unsaved notes
             }
         ]
     },

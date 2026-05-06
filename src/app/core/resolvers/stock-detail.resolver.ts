@@ -21,5 +21,5 @@ export const stockDetailResolver: ResolveFn<StockDetailData> = (
     return forkJoin({
         profile: finnhub.getCompanyProfile(symbol).pipe(catchError(() => of(null))),
         quote: finnhub.getQuote(symbol).pipe(catchError(() => of(null)))
-    });
+    }); //##13b
 };

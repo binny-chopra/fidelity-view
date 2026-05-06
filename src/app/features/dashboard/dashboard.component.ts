@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, OnInit, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -25,24 +25,43 @@ interface MarketIndex {
 })
 export class DashboardComponent implements OnInit {
   authService = inject(AuthService);
+  searchService = inject(SearchService);
   portfolioService = inject(PortfolioService);
   watchlistService = inject(WatchlistService);
-  searchService = inject(SearchService);
-  showResults = false;
-  searchQuery = '';
 
-  results$ = this.searchService.results$;
+  // ── SIGNALS ──────────────────────────────────────────────
+  // signal() — replaces simple component properties
+  // No zone.js needed, no markForCheck(), updates are synchronous
+  searchQuery = signal('');
+  showResults = signal(false);
+  isSearching = signal(false);
+
+  // computed() — derived signal, auto-updates when searchQuery changes
+  // Like a pure pipe but for signals — memoized, only recalculates when deps change
+  hasQuery = computed(() => this.searchQuery().length > 0);
+  searchPlaceholder = computed(() =>
+    this.searchQuery().length > 0
+      ? `Searching for "${this.searchQuery()}"...`
+      : 'Search stocks, ETFs, symbols…'
+  );
+  // ─────────────────────────────────────────────────────────
+
   portfolioCount$ = this.portfolioService.holdings$.pipe(map(h => h.length));
   watchlistCount$ = this.watchlistService.watchlist$.pipe(map(w => w.length));
 
+  results$ = this.searchService.results$;
+
   onSearch(query: string): void {
+    this.searchQuery.set(query);           // signal .set()
+    this.showResults.set(query.length > 0);
+    this.isSearching.set(query.length > 0);
     this.searchService.search(query);
-    this.showResults = query.length > 0;
   }
 
   selectResult(symbol: string): void {
-    this.searchQuery = '';
-    this.showResults = false;
+    this.searchQuery.set('');              // signal .set()
+    this.showResults.set(false);
+    this.isSearching.set(false);
     this.searchService.navigateTo(symbol);
   }
 

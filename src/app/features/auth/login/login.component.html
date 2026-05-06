@@ -61,3 +61,11 @@
 
     </div>
 </div>
+
+<button (click)="toggle()">Toggle</button>
+
+<p>{{ message() }}</p>
+
+<div *ngIf="isVisible()">
+    This content is visible now!
+</div>

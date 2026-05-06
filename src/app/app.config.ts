@@ -13,7 +13,7 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes, withPreloading(PreloadAllModules)), //##10
     provideHttpClient(
-      // Interceptors run in ORDER: loading → auth → error
+      // Interceptors run in ORDER: auth → loading → error
       withInterceptors([authInterceptor, loadingInterceptor, errorInterceptor]) //##04
     ),
     provideAnimationsAsync()

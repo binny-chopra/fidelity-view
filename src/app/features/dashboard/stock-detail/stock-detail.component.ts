@@ -1,6 +1,6 @@
 import {
     Component, inject, OnInit, OnDestroy,
-    ViewChild, ElementRef, ViewContainerRef,
+    ViewChild, ViewContainerRef,
     ChangeDetectionStrategy, ChangeDetectorRef
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -8,7 +8,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
 import {
     Subject, switchMap, takeUntil, combineLatest,
-    map, startWith, distinctUntilChanged
+    map, distinctUntilChanged
 } from 'rxjs';
 
 import { MatButtonModule } from '@angular/material/button';

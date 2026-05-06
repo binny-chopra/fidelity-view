@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -77,5 +77,17 @@ export class LoginComponent implements OnInit {
                 this.isLoading = false;
             }
         });
+    }
+
+    // state
+    isVisible = signal(false);
+
+    // derived state
+    message = computed(() =>
+        this.isVisible() ? 'Welcome! 👋' : 'Click button to show message'
+    );
+
+    toggle() {
+        this.isVisible.set(!this.isVisible());
     }
 }

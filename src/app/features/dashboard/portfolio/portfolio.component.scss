@@ -102,3 +102,15 @@
 }
 
 ::ng-deep .mat-mdc-icon-button .mat-mdc-button-ripple { display: none; }
+
+.pill.positive {
+  color: green;
+}
+
+.pill.negative {
+  color: red;
+}
+
+.pill.neutral {
+  color: gray;
+}

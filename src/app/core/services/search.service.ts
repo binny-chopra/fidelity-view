@@ -22,10 +22,10 @@ export class SearchService {
     // 3. filter        — skip empty queries
     // 4. switchMap     — cancel previous HTTP call if new keystroke arrives
     results$: Observable<StockSearchResult[]> = this.searchSubject.pipe(
-        debounceTime(300),
-        distinctUntilChanged(),
+        debounceTime(300), //##17a
+        distinctUntilChanged(), //##17b
         filter(q => q.trim().length > 0),
-        switchMap(q =>
+        switchMap(q => //##17c
             this.finnhub.searchSymbol(q).pipe(
                 catchError(() => of({ count: 0, result: [] }))
             )

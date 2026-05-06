@@ -27,7 +27,7 @@ import { RouterLink } from '@angular/router';
 @Component({
     selector: 'app-portfolio',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,  // OnPush — only updates on input/observable changes
+    changeDetection: ChangeDetectionStrategy.OnPush, //##21
     imports: [
         CommonModule, ReactiveFormsModule,
         MatTableModule, MatSortModule, MatPaginatorModule,
@@ -60,7 +60,7 @@ export class PortfolioComponent implements OnInit, OnDestroy {
     ngOnInit(): void {
         // takeUntilDestroyed pattern — unsubscribes when component destroys
         this.portfolioService.portfolio$
-            .pipe(takeUntil(this.destroy$))
+            .pipe(takeUntil(this.destroy$)) //##23
             .subscribe(holdings => {
 
                 this.isLoading = holdings.some(h => h.isLoading);

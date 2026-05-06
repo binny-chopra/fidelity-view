@@ -35,7 +35,7 @@ export class FinnhubService {
         if (!this.profileCache.has(symbol)) {
             const req$ = this.http.get(`${this.base}/stock/profile2`, {
                 params: this.params({ symbol })
-            }).pipe(shareReplay(1), catchError(() => of(null)));
+            }).pipe(shareReplay(1), catchError(() => of(null))); //##18
             this.profileCache.set(symbol, req$);
         }
         return this.profileCache.get(symbol)!;
